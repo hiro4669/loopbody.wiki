@@ -1,3 +1,21 @@
+## Manually
+
+### Compiling the processor
+The source file for the processor that exposes the Java loop bodies is located at src/com/lukemerrick/loopbody/processors/LoopExposer.java
+
+To compile this processor and store the binaries in the `bin` folder, run the following command:
+
+    javac -cp lib/spoon.jar src/com/lukemerrick/loopbody/processors/LoopExposer.java -d bin
+
+The code transformation works by running Spoon on your source code file.
+
+To run Spoon, you have to provide both the path to your source files and the qualified name of the processor you want to run on the source files. The binary files for your processor must be in the classpath. If you have compiled the processor and placed the binary files in `bin`, and you wish to run spoon on the `SimpleLoopExample` java files, then you should run the following command:
+
+    java -cp bin:lib/spoon.jar spoon.Launcher \
+    -i spoonable_examples/SimpleLoopExample/src \
+    -p com.lukemerrick.loopbody.processors.LoopExposer \
+    [OPTIONAL: specify output directory] -d exposed
+
 ## With a script
 
 ### Processing a java program
@@ -17,20 +35,6 @@ For example, to run the processor on the `SimpleLoopExample` and store the proce
 
     ./corescript.sh com.lukemerrick.loopbody.processors.LoopExposer spoonable_examples/SimpleLoopExample/src processed_files
 
-## Manually
+NOTE: The character substitution command used in `corescript.sh` may not be OSX compatible. You can instead use the `alternatecorescript.sh` with the following:
 
-### Compiling the processor
-The source file for the processor that exposes the Java loop bodies is located at src/com/lukemerrick/loopbody/processors/LoopExposer.java
-
-To compile this processor and store the binaries in the `bin` folder, run the following command:
-
-    javac -cp lib/spoon.jar src/com/lukemerrick/loopbody/processors/LoopExposer.java -d bin
-
-The code transformation works by running Spoon on your source code file.
-
-To run Spoon, you have to provide both the path to your source files and the qualified name of the processor you want to run on the source files. The binary files for your processor must be in the classpath. If you have compiled the processor and placed the binary files in `bin`, and you wish to run spoon on the `SimpleLoopExample` java files, then you should run the following command:
-
-    java -cp bin:lib/spoon.jar spoon.Launcher \
-    -i spoonable_examples/SimpleLoopExample/src \
-    -p com.lukemerrick.loopbody.processors.LoopExposer \
-    [OPTIONAL: specify output directory] -d exposed
+    ./alternatecorescript.sh src/com/lukemerrick/loopbody/processors/LoopExposer.java com.lukemerrick.loopbody.processors.LoopExposer spoonable_examples/SimpleLoopExample/src processed_files
